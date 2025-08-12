@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Perfume Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Luxury Perfume Collection</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Discover Your Signature Scent</h2>
+        <p>Luxury fragrances for every mood.</p>
+        <button onclick="scrollToProducts()">Shop Now</button>
+    </section>
+
+    <section id="products" class="products">
+        <div class="product">
+            <h3>Perfume A</h3>
+            <p>$50</p>
+            <button onclick="payWithPaystack('Perfume A', 50)">Buy Now</button>
+        </div>
+        <div class="product">
+            <h3>Perfume B</h3>
+            <p>$60</p>
+            <button onclick="payWithPaystack('Perfume B', 60)">Buy Now</button>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Contact us: info@luxuryperfume.com</p>
+    </footer>
+
+    <script>
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function payWithPaystack(product, amount) {
+            var handler = PaystackPop.setup({
+                key: 'pk_test_xxxxxxxxxxxxxxxxxxxxxx', // Replace with your Paystack public key
+                email: 'customer@example.com',
+                amount: amount * 100,
+                currency: 'GHS',
+                callback: function(response) {
+                    alert('Payment complete! Reference: ' + response.reference);
+                },
+                onClose: function() {
+                    alert('Transaction was not completed, window closed.');
+                }
+            });
+            handler.openIframe();
+        }
+    </script>
+</body>
+</html>
